@@ -18,8 +18,8 @@ export class PreloadScene extends Phaser.Scene {
 
     this.load.setPath('assets/');
     this.load.image('tiles_ground', 'tilesets/ground.png');
-    this.load.tilemapTiledJSON('map_vale_sombrio', 'maps/vale_sombrio.tmj');
-    for (const k of ['interior_casa', 'interior_loja', 'interior_oficina', 'interior_servico']) this.load.tilemapTiledJSON('map_' + k, `maps/${k}.tmj`);
+    this.load.tilemapTiledJSON('map_vale_sombrio', 'maps/vale_sombrio.json');
+    for (const k of ['interior_casa', 'interior_loja', 'interior_oficina', 'interior_servico']) this.load.tilemapTiledJSON('map_' + k, `maps/${k}.json`);
 
     const cm = this.cache.json.get('meta_characters');
     for (const layer of cm.layers) this.load.spritesheet('char_' + layer, `characters/char_${layer}.png`, { frameWidth: cm.cell.w, frameHeight: cm.cell.h });

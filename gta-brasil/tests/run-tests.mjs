@@ -140,7 +140,7 @@ test('GameState: serializa e restaura (ida e volta pelo JSON)', () => {
 
 // ------------------------------------------------------------------ Dados do mapa (Tiled)
 test('Mapa Vale Sombrio: camadas, construções, objetos e veículos referenciam assets existentes', () => {
-  const map = json('public/assets/maps/vale_sombrio.tmj');
+  const map = json('public/assets/maps/vale_sombrio.json');
   const blds = json('public/assets/buildings/buildings.json');
   const props = json('public/assets/props/props.json');
   const vehs = json('public/assets/vehicles/vehicles.json');
@@ -165,7 +165,7 @@ test('Mapa Vale Sombrio: camadas, construções, objetos e veículos referenciam
 test('Interiores: todos têm saída e casca existente', () => {
   const blds = json('public/assets/buildings/buildings.json');
   for (const k of ['interior_casa', 'interior_loja', 'interior_oficina', 'interior_servico']) {
-    const map = json(`public/assets/maps/${k}.tmj`);
+    const map = json(`public/assets/maps/${k}.json`);
     const shell = map.properties.find((p) => p.name === 'shell').value;
     assert.ok(blds[shell], `${k}: casca ${shell}`);
     const spawns = map.layers.find((l) => l.name === 'spawns').objects;

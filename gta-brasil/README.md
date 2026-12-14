@@ -2,7 +2,7 @@
 
 Jogo 2D de mundo aberto com identidade brasileira, em perspectiva isométrica 3/4 com pixel art
 detalhada. Primeira cidade: **Vale Sombrio**. Feito com **Phaser 3 + JavaScript + Vite**, mapa no
-formato **Tiled** (JSON `.tmj`), física **Arcade** para pessoas e física própria (SAT) para veículos,
+formato **Tiled** (JSON, exportação padrão do Tiled), física **Arcade** para pessoas e física própria (SAT) para veículos,
 salvamento em **IndexedDB**.
 
 > Jogo original: personagens, carros, prédios, textos e sons foram criados para este projeto
@@ -23,7 +23,7 @@ Os assets e o mapa já estão versionados em `public/assets`. Para regerá-los:
 
 ```bash
 npm run assets     # tiles, personagens, veículos, objetos e construções (PNG + JSON)
-npm run map        # mapa de Vale Sombrio + interiores (Tiled .tmj)
+npm run map        # mapa de Vale Sombrio + interiores (Tiled .json)
 ```
 
 ## Controles
@@ -113,7 +113,7 @@ tests/                    run-tests.mjs (node:test) e e2e-smoke.cjs (Playwright)
 
 ### Mapa no Tiled
 
-`public/assets/maps/vale_sombrio.tmj` abre no Tiled (mapa isométrico 64×32, tileset `ground`
+`public/assets/maps/vale_sombrio.json` abre no Tiled (mapa isométrico 64×32, tileset `ground`
 embutido). Camadas:
 
 | Camada | Conteúdo |
@@ -130,7 +130,7 @@ embutido). Camadas:
 
 O jogo lê exatamente o que está no arquivo; não existe mapa aleatório. Para mudar a cidade, edite no
 Tiled e salve, ou altere `tools/mapgen/build-vale-sombrio.mjs` e rode `npm run map` (o script
-sobrescreve o `.tmj`). Novos bairros/regiões entram como novos blocos no script ou novas áreas no
+sobrescreve o `.json`). Novos bairros/regiões entram como novos blocos no script ou novas áreas no
 Tiled; objetos fora da tela são desativados (culling) para manter o desempenho.
 
 ### Assets

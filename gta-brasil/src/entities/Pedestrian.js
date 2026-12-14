@@ -29,7 +29,7 @@ export class Pedestrian {
     const s = Iso.toScreen(this.x, this.y);
     this.bubble = this.scene.add.text(s.x, s.y - 66, text, {
       fontFamily: 'Trebuchet MS, sans-serif', fontSize: '11px', color: '#1b1b1b', backgroundColor: '#f4f1e8', padding: { x: 4, y: 2 },
-    }).setOrigin(0.5, 1).setDepth(1e7).setResolution(2);
+    }).setOrigin(0.5, 1).setDepth(1e7).setResolution(this.scene.sys.game.renderer.gl ? 2 : 1);
     this.bubbleUntil = this.scene.time.now + ms;
   }
 

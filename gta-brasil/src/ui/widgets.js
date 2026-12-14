@@ -10,7 +10,7 @@ export function panel(scene, x, y, w, h, alpha = 0.88) {
 }
 
 export function text(scene, x, y, str, size = 16, color = COLORS.text, opts = {}) {
-  return scene.add.text(x, y, str, { fontFamily: FONT, fontSize: `${size}px`, color, ...opts }).setResolution(2);
+  return scene.add.text(x, y, str, { fontFamily: FONT, fontSize: `${size}px`, color, ...opts }).setResolution(scene.sys.game.renderer.gl ? 2 : 1); // 2x nítido só no WebGL (no Canvas o texto sairia ampliado)
 }
 
 // Botão com hover/click; enabled=false o deixa acinzentado e sem ação.

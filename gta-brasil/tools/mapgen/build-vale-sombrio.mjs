@@ -1,4 +1,4 @@
-// Ferramenta de autoria do mapa "Vale Sombrio" -> exporta JSON do Tiled (public/assets/maps/vale_sombrio.tmj).
+// Ferramenta de autoria do mapa "Vale Sombrio" -> exporta JSON do Tiled (public/assets/maps/vale_sombrio.json).
 // O layout é desenhado à mão (coordenadas fixas abaixo), não aleatório: este script só automatiza a
 // pintura repetitiva de ruas/calçadas e gera os grafos de trânsito e de pedestres.
 // O arquivo exportado pode ser aberto e editado diretamente no Tiled Map Editor.
@@ -412,7 +412,7 @@ for (const [x, y] of [[pB.x0 + 9, pB.y0 + 3], [pB.x0 + 10, pB.y0 + 12], [block(2
   L.spawns.point('conversa', 'chat', x, y);
 }
 
-map.save(ROOT + 'maps/vale_sombrio.tmj', { nome: 'Vale Sombrio', versao: '0.1' });
+map.save(ROOT + 'maps/vale_sombrio.json', { nome: 'Vale Sombrio', versao: '0.1' });
 console.log(`mapa ${MW}x${MH}: ${buildings.length} construções, ${props.length} objetos, ${tnodes.size} nós de trânsito, ${pnodes.size} nós de pedestres, ${doorCount} portas na calçada`);
 
 // ---------- interiores ----------
@@ -426,7 +426,7 @@ function interiorMap(file, w, d, floorTile, shell, furniture, exitAt) {
   for (const f of furniture) obj.point(f[0], 'prop', f[1], f[2], f[3] || {});
   sp.point('entrada', 'player_spawn', exitAt + 0.5, d - 1.2);
   sp.point('saida', 'exit', exitAt + 0.5, d + 0.4);
-  m.save(ROOT + `maps/${file}.tmj`, { shell, largura: w, profundidade: d });
+  m.save(ROOT + `maps/${file}.json`, { shell, largura: w, profundidade: d });
 }
 interiorMap('interior_casa', 10, 8, (x, y) => (x >= 4 && x <= 7 && y >= 3 && y <= 5 ? ID.floor_carpet : ID.floor_wood), 'int_casa', [
   ['cama', 1.9, 2.3, { interact: 'dormir' }], ['sofa', 6, 1.0], ['tv', 6, 6.6], ['mesa', 3.2, 6.2], ['geladeira', 9.0, 1.0, { interact: 'geladeira' }],
