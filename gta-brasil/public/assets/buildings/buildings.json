@@ -1,0 +1,567 @@
+{
+  "casa_amarela": {
+    "w": 8,
+    "d": 7,
+    "width": 591,
+    "height": 344,
+    "originX": 238,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "casa_verde": {
+    "w": 7,
+    "d": 8,
+    "width": 591,
+    "height": 344,
+    "originX": 270,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "casa_rosa": {
+    "w": 9,
+    "d": 7,
+    "width": 623,
+    "height": 371,
+    "originX": 238,
+    "originY": 113,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 3.125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "casa_azul": {
+    "w": 8,
+    "d": 8,
+    "width": 606,
+    "height": 362,
+    "originX": 258,
+    "originY": 104,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "casa_creme": {
+    "w": 8,
+    "d": 7,
+    "width": 591,
+    "height": 344,
+    "originX": 238,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "-y",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "casa_lilas": {
+    "w": 7,
+    "d": 8,
+    "width": 591,
+    "height": 344,
+    "originX": 270,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "-x",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "sobrado_branco": {
+    "w": 8,
+    "d": 8,
+    "width": 706,
+    "height": 452,
+    "originX": 270,
+    "originY": 194,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "sobrado_laranja": {
+    "w": 8,
+    "d": 8,
+    "width": 691,
+    "height": 454,
+    "originX": 260,
+    "originY": 196,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 2.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "barraco_a": {
+    "w": 5,
+    "d": 5,
+    "width": 413,
+    "height": 264,
+    "originX": 162,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 1.5,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "barraco_b": {
+    "w": 6,
+    "d": 5,
+    "width": 465,
+    "height": 372,
+    "originX": 164,
+    "originY": 194,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 1.5,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "barraco_c": {
+    "w": 5,
+    "d": 6,
+    "width": 529,
+    "height": 356,
+    "originX": 196,
+    "originY": 178,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 1.5,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "barraco_d": {
+    "w": 5,
+    "d": 5,
+    "width": 413,
+    "height": 264,
+    "originX": 162,
+    "originY": 102,
+    "doors": [
+      {
+        "side": "-y",
+        "at": 1.5,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "barraco_e": {
+    "w": 6,
+    "d": 6,
+    "width": 497,
+    "height": 356,
+    "originX": 196,
+    "originY": 162,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 1.8125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "mercado": {
+    "w": 14,
+    "d": 10,
+    "width": 866,
+    "height": 494,
+    "originX": 322,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 7,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "lanchonete": {
+    "w": 8,
+    "d": 7,
+    "width": 578,
+    "height": 350,
+    "originX": 226,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 4,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "padaria": {
+    "w": 8,
+    "d": 7,
+    "width": 578,
+    "height": 350,
+    "originX": 226,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 3.5,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "loja_roupas": {
+    "w": 8,
+    "d": 8,
+    "width": 610,
+    "height": 366,
+    "originX": 258,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 4,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "farmacia": {
+    "w": 7,
+    "d": 7,
+    "width": 546,
+    "height": 334,
+    "originX": 226,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+x",
+        "at": 3.5,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "oficina": {
+    "w": 10,
+    "d": 9,
+    "width": 706,
+    "height": 414,
+    "originX": 290,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 5,
+        "kind": "steel"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "oficina"
+  },
+  "posto_loja": {
+    "w": 6,
+    "d": 5,
+    "width": 450,
+    "height": 286,
+    "originX": 162,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 3,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "loja"
+  },
+  "concessionaria": {
+    "w": 12,
+    "d": 10,
+    "width": 802,
+    "height": 462,
+    "originX": 322,
+    "originY": 108,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 6,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "concessionaria"
+  },
+  "hospital": {
+    "w": 16,
+    "d": 12,
+    "width": 1079,
+    "height": 650,
+    "originX": 388,
+    "originY": 200,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 8,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "hospital"
+  },
+  "delegacia": {
+    "w": 12,
+    "d": 10,
+    "width": 887,
+    "height": 554,
+    "originX": 324,
+    "originY": 200,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 6,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "delegacia"
+  },
+  "igreja": {
+    "w": 10,
+    "d": 14,
+    "width": 962,
+    "height": 612,
+    "originX": 462,
+    "originY": 226,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 5,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": null
+  },
+  "predio": {
+    "w": 10,
+    "d": 10,
+    "width": 987,
+    "height": 704,
+    "originX": 324,
+    "originY": 382,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 2.5,
+        "kind": "glass"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": null
+  },
+  "posto_cobertura": {
+    "w": 10,
+    "d": 8,
+    "width": 723,
+    "height": 437,
+    "originX": 258,
+    "originY": 162,
+    "doors": [],
+    "solid": false,
+    "colliders": [
+      {
+        "x": 1.5,
+        "y": 1.5,
+        "w": 0.25,
+        "h": 0.25
+      },
+      {
+        "x": 8.25,
+        "y": 1.5,
+        "w": 0.25,
+        "h": 0.25
+      },
+      {
+        "x": 1.5,
+        "y": 6.25,
+        "w": 0.25,
+        "h": 0.25
+      },
+      {
+        "x": 8.25,
+        "y": 6.25,
+        "w": 0.25,
+        "h": 0.25
+      }
+    ],
+    "interior": null
+  },
+  "casa_fazenda": {
+    "w": 10,
+    "d": 8,
+    "width": 698,
+    "height": 407,
+    "originX": 277,
+    "originY": 104,
+    "doors": [
+      {
+        "side": "+y",
+        "at": 3.125,
+        "kind": "wood"
+      }
+    ],
+    "solid": true,
+    "colliders": null,
+    "interior": "casa"
+  },
+  "celeiro": {
+    "w": 10,
+    "d": 12,
+    "width": 848,
+    "height": 510,
+    "originX": 402,
+    "originY": 156,
+    "doors": [],
+    "solid": true,
+    "colliders": null,
+    "interior": null
+  },
+  "int_casa": {
+    "w": 10,
+    "d": 8,
+    "width": 665,
+    "height": 259,
+    "originX": 260,
+    "originY": 96,
+    "doors": [],
+    "solid": false,
+    "colliders": null,
+    "interior": null
+  },
+  "int_loja": {
+    "w": 12,
+    "d": 10,
+    "width": 793,
+    "height": 291,
+    "originX": 324,
+    "originY": 96,
+    "doors": [],
+    "solid": false,
+    "colliders": null,
+    "interior": null
+  },
+  "int_oficina": {
+    "w": 12,
+    "d": 10,
+    "width": 793,
+    "height": 291,
+    "originX": 324,
+    "originY": 96,
+    "doors": [],
+    "solid": false,
+    "colliders": null,
+    "interior": null
+  },
+  "int_servico": {
+    "w": 12,
+    "d": 10,
+    "width": 793,
+    "height": 291,
+    "originX": 324,
+    "originY": 96,
+    "doors": [],
+    "solid": false,
+    "colliders": null,
+    "interior": null
+  }
+}

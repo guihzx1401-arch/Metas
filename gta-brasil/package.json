@@ -1,0 +1,23 @@
+{
+  "name": "gta-brasil",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GTA BRASIL — jogo de mundo aberto 2D isométrico ambientado em Vale Sombrio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "assets": "node tools/assetgen/gen-tiles.mjs && node tools/assetgen/gen-characters.mjs && node tools/assetgen/gen-vehicles.mjs && node tools/assetgen/gen-props.mjs && node tools/assetgen/gen-buildings.mjs",
+    "map": "node tools/mapgen/build-vale-sombrio.mjs",
+    "test": "node tests/run-tests.mjs",
+    "test:e2e": "node tests/e2e-smoke.cjs"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "vite": "^8.4.3"
+  }
+}

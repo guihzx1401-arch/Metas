@@ -1,0 +1,86 @@
+{
+  "popular": {
+    "label": "Popular (hatch)",
+    "frameW": 210,
+    "frameH": 131,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 95,
+    "originY": 84,
+    "length": 3.75,
+    "width": 1.625,
+    "hasLights": false
+  },
+  "sedan": {
+    "label": "Sedã",
+    "frameW": 242,
+    "frameH": 136,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 112,
+    "originY": 80,
+    "length": 4.5,
+    "width": 1.75,
+    "hasLights": false
+  },
+  "suv": {
+    "label": "SUV",
+    "frameW": 261,
+    "frameH": 162,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 113,
+    "originY": 106,
+    "length": 4.5,
+    "width": 1.875,
+    "hasLights": false
+  },
+  "pickup": {
+    "label": "Caminhonete",
+    "frameW": 276,
+    "frameH": 155,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 126.5,
+    "originY": 92.5,
+    "length": 5.125,
+    "width": 1.875,
+    "hasLights": false
+  },
+  "police": {
+    "label": "Viatura",
+    "frameW": 242,
+    "frameH": 136,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 112,
+    "originY": 80,
+    "length": 4.5,
+    "width": 1.75,
+    "hasLights": true
+  },
+  "taxi": {
+    "label": "Táxi",
+    "frameW": 210,
+    "frameH": 131,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 95,
+    "originY": 84,
+    "length": 3.75,
+    "width": 1.625,
+    "hasLights": false
+  },
+  "truck": {
+    "label": "Caminhão",
+    "frameW": 387,
+    "frameH": 270,
+    "dirs": 32,
+    "cols": 8,
+    "originX": 179.5,
+    "originY": 181.5,
+    "length": 7.375,
+    "width": 2.375,
+    "hasLights": false
+  }
+}

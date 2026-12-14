@@ -1,0 +1,36 @@
+{
+  "cell": {
+    "w": 96,
+    "h": 84,
+    "ox": 36,
+    "oy": 72
+  },
+  "frames": {
+    "idle": 0,
+    "walk": 1,
+    "walkCount": 8,
+    "run": 9,
+    "runCount": 6,
+    "punch": 15,
+    "punchCount": 4,
+    "gun": 19,
+    "down": 20
+  },
+  "framesPerDir": 21,
+  "hairStyles": [
+    "short",
+    "long",
+    "cap",
+    "curly"
+  ],
+  "layers": [
+    "base",
+    "skin",
+    "shirt",
+    "pants",
+    "hair_short",
+    "hair_long",
+    "hair_cap",
+    "hair_curly"
+  ]
+}
