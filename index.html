@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Metas do Dia</title>
+<meta name="claude:search" content="Contador de metas diárias de vendas para marcar dirigidas e combinadas pelo celular. Mostra o que falta no dia, o resumo da semana e permite definir a meta de cada dia.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c4161c">
+<style>
+:root{--bg:#f6f4f2;--card:#fff;--tx:#1d1a19;--mu:#6f6764;--ln:#e5dfdc;--ac:#c4161c;--ok:#17803d;--soft:#f0ebe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141212;--card:#201d1c;--tx:#f3efed;--mu:#a69e9a;--ln:#363130;--ac:#ff5a5f;--ok:#4ccf7a;--soft:#2b2726}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:14px 14px 32px}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:0;border-radius:12px;min-height:48px;cursor:pointer;touch-action:manipulation}
+section{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-top:12px}
+h2{font-size:1.05rem}
+input{width:76px;text-align:center;background:var(--soft);border:1px solid var(--ln);border-radius:10px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#login{max-width:380px;margin:0 auto;padding:56px 20px}
+#login h1{font-size:1.6rem}
+#login label{display:block;margin-top:14px;font-weight:600}
+#login input{width:100%;text-align:left;padding:0 12px;margin-top:4px;min-height:52px;font-weight:400}
+#login button{width:100%;margin-top:14px;font-weight:700}
+#login .go{background:var(--ac);color:#fff;margin-top:22px}
+#login .link{background:none;color:var(--mu);font-weight:400}
+#login .alt{background:var(--card);border:2px solid var(--ac);color:var(--ac)}
+#err{color:var(--ac);margin-top:12px;min-height:1.4em}
+#who{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#who button{min-height:36px;padding:0 14px}
+[hidden]{display:none!important}
+</style>
+<form id="login" hidden>
+<h1>Metas do Dia</h1>
+<p class="mu" id="sub"></p>
+<label>E-mail<input id="u" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Senha<input id="p" type="password" autocomplete="current-password"></label>
+<label id="p2box">Repita a senha<input id="p2" type="password" autocomplete="new-password"></label>
+<p id="err" role="alert"></p>
+<button class="go" id="go">Entrar</button>
+<button class="alt" type="button" id="alt">Criar acesso</button>
+<button class="link" type="button" id="forgot">Esqueci a senha</button>
+</form>
+<main hidden>
+<div id="who"><span class="mu" id="hello"></span><button type="button" id="out">Sair</button></div>
+<style>
+header{display:flex;align-items:center;gap:8px}
+header button{width:48px;font-size:1.4rem}
+header div{flex:1;text-align:center}
+header h1{font-size:1.2rem;text-transform:capitalize}
+header small,.mu{color:var(--mu);font-size:.85rem}
+.big{font-size:3.4rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{font-size:1.4rem;color:var(--mu);font-weight:600}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.done .bar i{background:var(--ok)}
+.done .msg{color:var(--ok);font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;margin-top:12px}
+.btns button{font-size:1.2rem;font-weight:700;min-height:60px}
+.btns .main{background:var(--ac);color:#fff}
+.set{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+</style>
+<header>
+<button id="prev" aria-label="Dia anterior">‹</button>
+<div><h1 id="day">Hoje</h1><small id="date"></small></div>
+<button id="next" aria-label="Próximo dia">›</button>
+</header>
+
+<section id="cardD">
+<h2>Dirigidas</h2>
+<div class="big"><b id="d">0</b> <span id="dm"></span></div>
+<div class="bar"><i id="db"></i></div>
+<p class="msg" id="dmsg"></p>
+<div class="btns"><button data-k="d" data-n="-1">−1</button><button class="main" data-k="d" data-n="1">+1</button><button data-k="d" data-n="5">+5</button></div>
+<label class="set">Meta deste dia <input id="m" type="number" min="0" inputmode="numeric"></label>
+</section>
+
+<section id="cardC">
+<h2>Combinadas</h2>
+<label class="set">Oportunidades do dia <input id="o" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<div class="big"><b id="c">0</b> <span id="cm"></span></div>
+<div class="bar"><i id="cb"></i></div>
+<p class="msg" id="cmsg"></p>
+<div class="btns"><button data-k="c" data-n="-1">−1</button><button class="main" data-k="c" data-n="1" style="grid-column:span 2">+1 fechada</button></div>
+</section>
+
+<section>
+<style>
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 2px;text-align:right;border-bottom:1px solid var(--ln)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-size:.8rem;font-weight:600}
+tr.sel td{font-weight:800}
+tfoot td{font-weight:800;border:0}
+</style>
+<h2>Minha semana</h2>
+<table><thead><tr><th>Dia</th><th>Dirigidas</th><th>Combinadas</th></tr></thead><tbody id="week"></tbody><tfoot id="total"></tfoot></table>
+</section>
+
+<section>
+<style>
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.cp{width:100%;margin-top:12px}
+</style>
+<details id="cfgBox"><summary>Metas de dirigidas da semana</summary>
+<p class="mu">Preencha uma vez. Vale para todas as semanas.</p>
+<div id="cfg"></div>
+</details>
+<button class="cp" id="copy">Copiar resumo do dia</button>
+<p class="mu" id="status" style="margin-top:10px;text-align:center"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const NAMES=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+let KEY='metas-v1',slot=null,root=null,uid=null,stop=null;
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const add=(x,n)=>{const y=new Date(x);y.setDate(y.getDate()+n);return y};
+const blank=()=>({config:{t:0,metas:{1:30}}});
+let data=blank();
+const mem={};
+window.setRoot=r=>{root=r};
+let today=iso(new Date()),cur=new Date();cur.setHours(12,0,0,0);
+let col=null,timers={},chain={};
+
+const num=v=>Math.max(0,Math.min(9999,parseInt(v,10)||0));
+const rec=k=>data['day-'+k]||{d:0,c:0,o:0};
+const meta=x=>{const r=rec(iso(x));return r.m??num(data.config.metas[x.getDay()])};
+
+function save(id){
+  data[id].t=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  push(id);
+}
+function push(id){
+  if(!col)return;
+  const c=col,v=data[id],t=slot+'/'+id;
+  clearTimeout(timers[t]);
+  timers[t]=setTimeout(()=>{
+    status('Enviando…');
+    c.doc(id).set(v).then(()=>status('Salvo na nuvem'))
+      .catch(()=>status('Não consegui salvar na nuvem. Ficou neste aparelho.'));
+  },400);
+}
+const status=s=>$('status').textContent=s;
+
+function edit(fn){
+  const k=iso(cur),r={...rec(k)};
+  if(r.m===undefined&&meta(cur)>0)r.m=meta(cur);
+  fn(r);data['day-'+k]=r;save('day-'+k);render();
+}
+function card(el,bar,msg,done,goal,empty,left){
+  const ok=goal>0&&done>=goal;
+  $(el).classList.toggle('done',ok);
+  $(bar).style.width=goal?Math.min(100,done/goal*100)+'%':'0';
+  $(msg).textContent=!goal?empty:ok?'Meta batida! ✔':left(goal-done)+` · ${Math.round(done/goal*100)}%`;
+}
+function render(){
+  const k=iso(cur),r=rec(k),m=meta(cur);
+  $('day').textContent=k===today?'Hoje, '+NAMES[cur.getDay()]:NAMES[cur.getDay()];
+  $('date').textContent=cur.toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
+  $('d').textContent=r.d;$('dm').textContent=m?'de '+m:'';
+  $('c').textContent=r.c;$('cm').textContent=r.o?'de '+r.o:'';
+  if(document.activeElement!==$('m'))$('m').value=m||'';
+  if(document.activeElement!==$('o'))$('o').value=r.o||'';
+  card('cardD','db','dmsg',r.d,m,'Defina a meta deste dia abaixo.',n=>`Faltam ${n}`);
+  card('cardC','cb','cmsg',r.c,r.o,'Digite quantas oportunidades você tem.',n=>`Restam ${n} para fechar`);
+
+  const mon=add(cur,-((cur.getDay()+6)%7));
+  let D=0,M=0,C=0,O=0;
+  $('week').innerHTML='';
+  for(let i=0;i<7;i++){
+    const x=add(mon,i),w=rec(iso(x)),g=meta(x);
+    if(i===6&&!w.d&&!w.c&&!w.o&&!g)continue;
+    D+=w.d;M+=g;C+=w.c;O+=w.o;
+    const tr=$('week').insertRow();
+    if(iso(x)===k)tr.className='sel';
+    [NAMES[x.getDay()],`${w.d}/${g||'–'}`,`${w.c}/${w.o||'–'}`].forEach(t=>tr.insertCell().textContent=t);
+  }
+  $('total').innerHTML='';
+  const tr=$('total').insertRow();
+  const pc=(a,b)=>b?` (${Math.round(a/b*100)}%)`:'';
+  ['Total',`${D}/${M}${pc(D,M)}`,`${C}/${O}${pc(C,O)}`].forEach(t=>tr.insertCell().textContent=t);
+
+  for(let i=1;i<7;i++){const el=$('g'+i);if(el!==document.activeElement)el.value=data.config.metas[i]??''}
+}
+
+for(let i=1;i<7;i++){
+  const l=document.createElement('label');l.className='set';l.textContent=NAMES[i];
+  const inp=document.createElement('input');inp.type='number';inp.min=0;inp.inputMode='numeric';inp.id='g'+i;
+  inp.oninput=()=>{
+    data.config={...data.config,metas:{...data.config.metas,[i]:num(inp.value)}};
+    // dias de hoje em diante passam a usar a nova meta
+    Object.keys(data).filter(id=>id.startsWith('day-')&&id.slice(4)>=today&&new Date(id.slice(4)+'T12:00').getDay()===i)
+      .forEach(id=>{const r={...data[id]};delete r.m;data[id]=r;save(id)});
+    save('config');render();
+  };
+  l.appendChild(inp);$('cfg').appendChild(l);
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k,n=+b.dataset.n,r=rec(iso(cur));
+  if(k==='c'&&n>0&&r.c>=r.o){
+    $('cmsg').textContent=r.o?'Já fechou todas. Surgiu outra? Aumente as oportunidades.':'Primeiro digite as oportunidades do dia.';
+    return;
+  }
+  edit(x=>x[k]=Math.max(0,x[k]+n));
+  if(navigator.vibrate)navigator.vibrate(15);
+});
+$('m').oninput=()=>edit(r=>r.m=num($('m').value));
+$('o').oninput=()=>edit(r=>r.o=num($('o').value));
+$('prev').onclick=()=>{cur=add(cur,-1);render()};
+$('next').onclick=()=>{cur=add(cur,1);render()};
+$('copy').onclick=()=>{
+  const r=rec(iso(cur));
+  const text=`Resumo ${cur.toLocaleDateString('pt-BR')}\nDirigidas: ${r.d}/${meta(cur)}\nCombinadas: ${r.c}/${r.o}`;
+  Promise.resolve().then(()=>navigator.clipboard.writeText(text))
+    .then(()=>$('copy').textContent='Copiado ✔').catch(()=>$('copy').textContent='Não foi possível copiar');
+  setTimeout(()=>$('copy').textContent='Copiar resumo do dia',2000);
+};
+document.addEventListener('visibilitychange',()=>{
+  const now=iso(new Date());
+  if(!document.hidden&&now!==today){today=now;cur=new Date();cur.setHours(12,0,0,0);render()}
+});
+function sync(){
+  if(stop){stop();stop=null}
+  col=null;
+  if(!root||slot===null)return;
+  const c=root.collection(slot),mine=slot;
+  let first=true;
+  stop=c.onSnapshot(snap=>{
+    if(mine!==slot)return;
+    const remote={};
+    snap.docs.forEach(d=>{
+      const v=d.data();remote[d.id]=v;
+      if(!data[d.id]||v.t>(data[d.id].t||0))data[d.id]=JSON.parse(JSON.stringify(v));
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+    if(!snap.metadata.fromCache){
+      col=c;
+      if(first){
+        first=false;
+        Object.keys(data).filter(id=>data[id].t&&(!remote[id]||data[id].t>remote[id].t)).forEach(push);
+        status('Salvo na nuvem');
+      }
+    }
+    render();
+  },()=>status('Sem acesso à nuvem. Salvo neste aparelho.'));
+}
+window.useSlot=s=>{
+  if(slot!==null)mem[slot]=data;
+  slot=s;KEY='metas-v1'+(s?':'+s:'');
+  data=mem[s]||blank();
+  try{Object.assign(data,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  cur=new Date();cur.setHours(12,0,0,0);
+  status('Salvo neste aparelho');render();sync();
+};
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+const app=initializeApp({
+  apiKey:"AIzaSyB1Dn0sr4SkdSkVLojrMJlUM-Vf_AZmuk8",
+  authDomain:"metas-e6ade.firebaseapp.com",
+  projectId:"metas-e6ade",
+  storageBucket:"metas-e6ade.firebasestorage.app",
+  messagingSenderId:"47256553740",
+  appId:"1:47256553740:web:94ce02f89b143dcfc66129"
+});
+const auth=getAuth(app),fs=getFirestore(app);
+auth.languageCode='pt-BR';
+const q=id=>document.getElementById(id),main=document.querySelector('main');
+let mode='login';
+const msg=t=>q('err').textContent=t;
+const ERR={
+  'auth/invalid-credential':'E-mail ou senha incorretos.',
+  'auth/invalid-email':'E-mail inválido.',
+  'auth/email-already-in-use':'Esse e-mail já tem acesso. Volte e entre.',
+  'auth/weak-password':'A senha precisa de pelo menos 6 caracteres.',
+  'auth/network-request-failed':'Sem internet. Tente de novo.',
+  'auth/too-many-requests':'Muitas tentativas. Aguarde um pouco.',
+  'auth/operation-not-allowed':'O login por e-mail ainda não foi ativado no Firebase.'
+};
+const fail=e=>msg(ERR[e.code]||'Não deu certo ('+(e.code||e.message)+').');
+function view(m){
+  mode=m;main.hidden=true;q('login').hidden=false;
+  const email=q('u').value;q('login').reset();q('u').value=email;msg('');
+  q('p2box').hidden=m==='login';q('forgot').hidden=m!=='login';
+  q('sub').textContent=m==='login'?'Entre com seu e-mail e senha.':'Crie seu acesso com e-mail e senha.';
+  q('go').textContent=m==='login'?'Entrar':'Criar acesso';
+  q('alt').textContent=m==='login'?'Criar acesso':'Voltar para o login';
+  q('p').autocomplete=m==='login'?'current-password':'new-password';
+}
+q('login').onsubmit=async e=>{
+  e.preventDefault();
+  const email=q('u').value.trim(),pw=q('p').value;
+  if(!email||!pw)return msg('Preencha e-mail e senha.');
+  if(mode==='new'){
+    if(pw.length<6)return msg('A senha precisa de pelo menos 6 caracteres.');
+    if(pw!==q('p2').value)return msg('As senhas não são iguais.');
+  }
+  msg('Aguarde…');q('go').disabled=true;
+  try{await (mode==='login'?signInWithEmailAndPassword:createUserWithEmailAndPassword)(auth,email,pw)}
+  catch(x){fail(x)}
+  q('go').disabled=false;
+};
+q('alt').onclick=()=>view(mode==='login'?'new':'login');
+q('forgot').onclick=async()=>{
+  const email=q('u').value.trim();
+  if(!email)return msg('Digite seu e-mail e toque em Esqueci a senha.');
+  try{await sendPasswordResetEmail(auth,email);msg('Se esse e-mail tiver acesso, você vai receber um link. Veja também o spam.')}
+  catch(x){fail(x)}
+};
+q('out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+  if(!user){window.setRoot(null);view('login');return}
+  window.setRoot({collection:()=>{
+    const c=collection(fs,'users',user.uid,'registros');
+    return {
+      doc:id=>({set:v=>setDoc(doc(c,id),v)}),
+      onSnapshot:(ok,err)=>onSnapshot(c,{includeMetadataChanges:true},ok,err)
+    };
+  }});
+  window.useSlot(user.uid);
+  q('login').reset();q('login').hidden=true;main.hidden=false;
+  q('hello').textContent='Vendedor: '+user.email;
+});
+</script>
+</body>
+</html>
